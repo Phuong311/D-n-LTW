@@ -1,0 +1,43 @@
+﻿@model IEnumerable<QuanLyVatTu.Models.PhieuXuat>
+
+@{
+    ViewData["Title"] = "Danh sách Phiếu xuất";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h5>@ViewData["Title"]</h5>
+        <a asp-action="Create" class="btn btn-primary">+ Thêm phiếu xuất</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Số phiếu</th>
+                    <th>Ngày xuất</th>
+                    <th>Lý do xuất</th>
+                    <th>Số mặt hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.SoPhieu</td>
+                        <td>@item.NgayXuat.ToString("dd/MM/yyyy")</td>
+                        <td>@item.LyDoXuat</td>
+                        <td>@item.ChiTietPhieuXuats?.Count</td>
+                        <td>@item.TongTien.ToString("N0")</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">Xem</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Sửa</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

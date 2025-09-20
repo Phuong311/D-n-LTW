@@ -1,0 +1,59 @@
+﻿@model QuanLyVatTu.Models.PhieuNhap
+
+@{
+    ViewData["Title"] = "Xóa phiếu nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3 bg-danger text-white">
+        <h6 class="m-0 font-weight-bold">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Lỗi!</strong> @TempData["ErrorMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <strong>Thành công!</strong> @TempData["SuccessMessage"]
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+        <h4 class="text-danger">Bạn có chắc chắn muốn xóa phiếu nhập này?</h4>
+
+        <dl class="row mt-4">
+            <dt class="col-sm-3">Số phiếu</dt>
+            <dd class="col-sm-9">@Model.SoPhieu</dd>
+
+            <dt class="col-sm-3">Ngày nhập</dt>
+            <dd class="col-sm-9">@Model.NgayNhap.ToString("dd/MM/yyyy")</dd>
+
+            <dt class="col-sm-3">Nhà cung cấp</dt>
+            <dd class="col-sm-9">@(Model.NhaCungCap?.TenNCC ?? "N/A")</dd>
+
+            <dt class="col-sm-3">Tổng tiền</dt>
+            <dd class="col-sm-9">@Model.TongTien.ToString("N0")</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Xóa
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </form>
+    </div>
+</div>

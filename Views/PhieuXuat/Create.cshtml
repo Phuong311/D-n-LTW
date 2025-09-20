@@ -1,0 +1,88 @@
+﻿@model QuanLyVatTu.Models.PhieuXuat
+
+@{
+    ViewData["Title"] = "Thêm phiếu xuất";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>@ViewData["Title"]</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Create" id="phieuXuatForm">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="SoPhieu" class="control-label"></label>
+                        <input asp-for="SoPhieu" class="form-control" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="NgayXuat" class="control-label"></label>
+                        <input asp-for="NgayXuat" type="date" class="form-control" required />
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label asp-for="LyDoXuat" class="control-label"></label>
+                        <input asp-for="LyDoXuat" class="form-control" required />
+                    </div>
+                </div>
+            </div>
+
+            <!-- THÊM PHẦN CHI TIẾT VẬT TƯ -->
+            <h6 class="mt-4">Chi tiết vật tư xuất</h6>
+            <div id="chiTietContainer">
+                <div class="row chi-tiet-item">
+                    <div class="col-md-4">
+                        <select name="vatTuIds" class="form-control" required>
+                            <option value="">-- Chọn vật tư --</option>
+                            @foreach (var item in ViewBag.VatTuId as SelectList)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" name="soLuongs" class="form-control" placeholder="Số lượng" min="1" required />
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" name="donGias" class="form-control" placeholder="Đơn giá" min="0" step="0.01" required />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-danger btn-remove">Xóa</button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btnThemVT" class="btn btn-secondary mt-2">
+                + Thêm vật tư
+            </button>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Lưu phiếu xuất</button>
+                <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Thêm dòng vật tư mới
+        $('#btnThemVT').click(function() {
+            var newRow = $('.chi-tiet-item:first').clone();
+            newRow.find('input').val('');
+            newRow.find('select').val('');
+            $('#chiTietContainer').append(newRow);
+        });
+
+        // Xóa dòng vật tư
+        $(document).on('click', '.btn-remove', function() {
+            if ($('.chi-tiet-item').length > 1) {
+                $(this).closest('.chi-tiet-item').remove();
+            }
+        });
+    </script>
+}

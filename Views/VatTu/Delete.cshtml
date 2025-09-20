@@ -1,0 +1,48 @@
+﻿@model QuanLyVatTu.Models.VatTu
+
+@{
+    ViewData["Title"] = "Xóa Vật tư";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-danger">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        <h4 class="text-danger">Bạn có chắc chắn muốn xóa vật tư này?</h4>
+        <hr />
+
+        <dl class="row">
+            <dt class="col-sm-3">Mã vật tư:</dt>
+            <dd class="col-sm-9">@Model.MaVatTu</dd>
+
+            <dt class="col-sm-3">Tên vật tư:</dt>
+            <dd class="col-sm-9">@Model.TenVatTu</dd>
+
+            <dt class="col-sm-3">Nhóm vật tư:</dt>
+            <dd class="col-sm-9">@Model.NhomVatTu?.TenNhom</dd>
+
+            <dt class="col-sm-3">Đơn vị tính:</dt>
+            <dd class="col-sm-9">@Model.DonViTinh?.TenDonVi</dd>
+
+            <dt class="col-sm-3">Số lượng tồn:</dt>
+            <dd class="col-sm-9">@Model.SoLuongTon.ToString("N0")</dd>
+
+            <dt class="col-sm-3">Giá vốn:</dt>
+            <dd class="col-sm-9">@Model.GiaVon.ToString("N0") VNĐ</dd>
+        </dl>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Xóa
+            </button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info">
+                <i class="fas fa-info-circle"></i> Chi tiết
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Quay lại
+            </a>
+        </form>
+    </div>
+</div>

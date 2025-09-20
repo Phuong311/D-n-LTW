@@ -1,0 +1,102 @@
+﻿@model IEnumerable<QuanLyVatTu.Models.VatTu>
+
+@{
+    ViewData["Title"] = "Danh sách Vật tư";
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Thành công!</strong> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <strong>Lỗi!</strong> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<div class="card shadow mb-4">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">@ViewData["Title"]</h6>
+        <a asp-action="Create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Thêm mới
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" id="dataTable" width="100%" cellspacing="0">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Mã VT</th>
+                        <th>Tên vật tư</th>
+                        <th>Nhóm VT</th>
+                        <th>Đơn vị tính</th>
+                        <th>Số lượng tồn</th>
+                        <th>Giá vốn</th>
+                        <th>Thành tiền</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.MaVatTu)</td>
+                            <td>@Html.DisplayFor(modelItem => item.TenVatTu)</td>
+                            <td>@Html.DisplayFor(modelItem => item.NhomVatTu.TenNhom)</td>
+                            <td>@Html.DisplayFor(modelItem => item.DonViTinh.TenDonVi)</td>
+                            <td class="text-right">@Html.DisplayFor(modelItem => item.SoLuongTon)</td>
+                            <td class="text-right">@item.GiaVon.ToString("N0")</td>
+                            <td class="text-right">@((item.SoLuongTon * item.GiaVon).ToString("N0"))</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm">
+                                        <i class="fas fa-info-circle"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr class="font-weight-bold">
+                        <td colspan="4" class="text-right">Tổng cộng:</td>
+                        <td class="text-right">@Model.Sum(v => v.SoLuongTon).ToString("N0")</td>
+                        <td class="text-right">-</td>
+                        <td class="text-right">@Model.Sum(v => v.SoLuongTon * v.GiaVon).ToString("N0")</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#dataTable').DataTable({
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.10.21/i18n/Vietnamese.json"
+                },
+                "order": [[1, "asc"]]
+                "columnDefs": [
+                    { "orderable": false, "targets": [7] }
+                ]
+            });
+            // Tự động ẩn thông báo sau 5 giây
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+        });
+    </script>
+}

@@ -1,0 +1,94 @@
+﻿@model QuanLyVatTu.Models.VatTu
+
+@{
+    ViewData["Title"] = "Sửa Vật tư";
+}
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">@ViewData["Title"]</h6>
+    </div>
+    <div class="card-body">
+        <!-- Hiển thị thông báo -->
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <strong>Lỗi!</strong> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-md-6">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="Id" />
+
+                    <div class="form-group mb-3">
+                        <label asp-for="MaVatTu" class="form-label"></label>
+                        <input asp-for="MaVatTu" class="form-control" required />
+                        <span asp-validation-for="MaVatTu" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="TenVatTu" class="form-label"></label>
+                        <input asp-for="TenVatTu" class="form-control" required />
+                        <span asp-validation-for="TenVatTu" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="NhomVatTuId" class="form-label"></label>
+                        <select asp-for="NhomVatTuId" class="form-control" asp-items="ViewBag.NhomVatTuId" required>
+                            <option value="">-- Chọn nhóm vật tư --</option>
+                        </select>
+                        <span asp-validation-for="NhomVatTuId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="DonViTinhId" class="form-label"></label>
+                        <select asp-for="DonViTinhId" class="form-control" asp-items="ViewBag.DonViTinhId" required>
+                            <option value="">-- Chọn đơn vị tính --</option>
+                        </select>
+                        <span asp-validation-for="DonViTinhId" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="SoLuongTon" class="form-label"></label>
+                        <input asp-for="SoLuongTon" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="GiaVon" class="form-label"></label>
+                        <input asp-for="GiaVon" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="GiaVon" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label asp-for="MoTa" class="form-label"></label>
+                        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="MoTa" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info">
+                            <i class="fas fa-info-circle"></i> Chi tiết
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Quay lại
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

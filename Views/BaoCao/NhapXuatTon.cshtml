@@ -1,0 +1,80 @@
+﻿@model dynamic
+
+@{
+    ViewData["Title"] = "Báo cáo Nhập - Xuất - Tồn";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>@ViewData["Title"]</h5>
+
+        <!-- Filter Form -->
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Từ ngày</label>
+                <input type="date" name="fromDate" value="@ViewBag.FromDate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Đến ngày</label>
+                <input type="date" name="toDate" value="@ViewBag.ToDate" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">&nbsp;</label>
+                <button type="submit" class="btn btn-primary form-control">Lọc</button>
+            </div>
+        </form>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã VT</th>
+                        <th>Tên vật tư</th>
+                        <th>Đơn vị</th>
+                        <th class="text-end">Tồn đầu</th>
+                        <th class="text-end">Nhập</th>
+                        <th class="text-end">Xuất</th>
+                        <th class="text-end">Tồn cuối</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        decimal tongTonDau = 0;
+                        decimal tongNhap = 0;
+                        decimal tongXuat = 0;
+                        decimal tongTonCuoi = 0;
+                    }
+
+                    @foreach (var item in Model)
+                    {
+                        tongTonDau += item.TonDau;
+                        tongNhap += item.TongNhap;
+                        tongXuat += item.TongXuat;
+                        tongTonCuoi += item.TonCuoi;
+
+                        <tr>
+                            <td>@item.VatTu.MaVatTu</td>
+                            <td>@item.VatTu.TenVatTu</td>
+                            <td>@(item.VatTu.DonViTinh?.TenDonVi ?? "N/A")</td>
+                            <td class="text-end">@item.TonDau.ToString("N0")</td>
+                            <td class="text-end text-success">@item.TongNhap.ToString("N0")</td>
+                            <td class="text-end text-danger">@item.TongXuat.ToString("N0")</td>
+                            <td class="text-end fw-bold">@item.TonCuoi.ToString("N0")</td>
+                        </tr>
+                    }
+
+                    <!-- DÒNG TỔNG CỘNG -->
+                    <tr class="table-info fw-bold">
+                        <td colspan="3" class="text-center">TỔNG CỘNG</td>
+                        <td class="text-end">@tongTonDau.ToString("N0")</td>
+                        <td class="text-end">@tongNhap.ToString("N0")</td>
+                        <td class="text-end">@tongXuat.ToString("N0")</td>
+                        <td class="text-end">@tongTonCuoi.ToString("N0")</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,152 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ - Quản lý Vật tư";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    <!-- TIÊU ĐỀ -->
+    <div class="text-center mb-4">
+        <h2 class="mt-4 mb-3"> HỆ THỐNG QUẢN LÝ VẬT TƯ</h2>
+        <p class="text-muted">Quản lý kho vật tư hiệu quả và dễ dàng</p>
+    </div>
+
+    <!-- THỐNG KÊ NHANH -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5> Vật tư</h5>
+                    <h3 class="text-primary">@ViewBag.TongVatTu</h3>
+                    <small>Tổng số vật tư</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5> Phiếu nhập</h5>
+                    <h3 class="text-success">@ViewBag.TongPhieuNhap</h3>
+                    <small>Tổng phiếu nhập</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5> Phiếu xuất</h5>
+                    <h3 class="text-info">@ViewBag.TongPhieuXuat</h3>
+                    <small>Tổng phiếu xuất</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center bg-light">
+                <div class="card-body">
+                    <h5> Giá trị kho</h5>
+                    <h3 class="text-warning">@ViewBag.TongGiaTriTonKho.ToString("N0")</h3>
+                    <small>Tổng giá trị tồn kho</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THÔNG TIN QUAN TRỌNG -->
+    <div class="row">
+        <!-- VẬT TƯ SẮP HẾT HÀNG -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning text-white">
+                    <h6 class="mb-0"> Vật tư sắp hết hàng</h6>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.VatTuSapHetHang.Count > 0)
+                    {
+                        <div class="list-group">
+                            @foreach (var item in ViewBag.VatTuSapHetHang)
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>@item.TenVatTu</span>
+                                        <span class="badge bg-danger">@item.SoLuongTon cái</span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Không có vật tư nào sắp hết hàng</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- PHIẾU NHẬP MỚI NHẤT -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0"> Phiếu nhập mới nhất</h6>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.PhieuNhapMoiNhat.Count > 0)
+                    {
+                        <div class="list-group">
+                            @foreach (var item in ViewBag.PhieuNhapMoiNhat)
+                            {
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>@item.SoPhieu</span>
+                                        <small class="text-muted">@item.NgayNhap.ToString("dd/MM")</small>
+                                    </div>
+                                    <small>@item.TongTien.ToString("N0") đ</small>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Chưa có phiếu nhập nào</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HƯỚNG DẪN NHANH -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0"> Thao tác nhanh</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-md-3">
+                            <a asp-controller="VatTu" asp-action="Create" class="btn btn-outline-primary btn-sm">
+                                + Thêm vật tư
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a asp-controller="PhieuNhap" asp-action="Create" class="btn btn-outline-success btn-sm">
+                                + Phiếu nhập
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a asp-controller="PhieuXuat" asp-action="Create" class="btn btn-outline-info btn-sm">
+                                + Phiếu xuất
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a asp-controller="BaoCao" asp-action="NhapXuatTon" class="btn btn-outline-warning btn-sm">
+                                Xem báo cáo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
